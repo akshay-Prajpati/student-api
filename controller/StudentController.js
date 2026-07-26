@@ -1,16 +1,6 @@
 
 import {studentSchema,updateStudentSchema} from '../validations/StudentValidate.js'
-
-import 'dotenv/config'
-import { PrismaClient } from '../generated/prisma/client.ts'
-import { PrismaPg } from '@prisma/adapter-pg'
-
-const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL
-})
-
-const client = new PrismaClient({ adapter })
-
+import client from '../db/prismaconnection.js'
 const createStudent = async(req,res) =>{
     try{
         const validData = studentSchema.parse(req.body)
